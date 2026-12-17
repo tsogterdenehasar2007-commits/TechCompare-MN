@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechCompare MN — Компьютер харьцуулагч</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --bg-grad: radial-gradient(circle at 10% 10%, rgba(59,130,246,0.12), transparent 40%),
+               radial-gradient(circle at 90% 80%, rgba(16,185,129,0.10), transparent 40%);
+    --card: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #cbd5e1;
+    --a: #2563eb;
+    --a2: #06b6d4;
+    --a-soft: rgba(37, 99, 235, 0.12);
+    --on: #ffffff;
+    --good: #dcfce7;
+    --good-ink: #166534;
+    --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    color-scheme: light;
+  }
+
+  body.dark {
+    --bg: #070b14;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.16), transparent 40%),
+               radial-gradient(circle at 85% 20%, rgba(139,92,246,0.16), transparent 45%),
+               radial-gradient(circle at 50% 90%, rgba(16,185,129,0.12), transparent 45%);
+    --card: rgba(15, 23, 42, 0.78);
+    --card-solid: #0f172a;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.22);
+    --a: #38bdf8;
+    --a2: #818cf8;
+    --a-soft: rgba(56, 189, 248, 0.16);
+    --on: #04101d;
+    --good: rgba(16, 185, 129, 0.2);
+    --good-ink: #6ee7b7;
+    --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+
+  body.hc {
+    --bg: #000000;
+    --bg-grad: none;
+    --card: #000000;
+    --card-solid: #000000;
+    --ink: #ffffff;
+    --muted: #ffe600;
+    --line: #ffe600;
+    --a: #ffe600;
+    --a2: #00ffff;
+    --a-soft: #222200;
+    --on: #000000;
+    --good: #222200;
+    --good-ink: #00ff66;
+    --shadow: none;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+
+  body.wide {
+    letter-spacing: 0.06em;
+    word-spacing: 0.14em;
+    line-height: 1.9;
+  }
+
+  /* Header & Glass Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    max-width: 1120px;
+    margin: auto;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--a), var(--a2));
+    color: var(--on);
+    font-size: 1rem;
+    box-shadow: 0 4px 14px var(--a-soft);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  nav a:hover {
+    background: var(--a-soft);
+    border-color: var(--a);
+    color: var(--a);
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+
+  .hero {
+    padding: 28px 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--a-soft), rgba(129,140,248,0.08));
+    border: 1px solid var(--line);
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    margin: 0 0 8px;
+    line-height: 1.15;
+    background: linear-gradient(90deg, var(--a), var(--a2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 650px;
+  }
+
+  section {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  button, select, input {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card-solid);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 14px;
+    max-width: 100%;
+    transition: all 0.2s ease;
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  button:hover {
+    border-color: var(--a);
+    transform: translateY(-1px);
+  }
+
+  button.main, button[aria-pressed="true"], button.active-pill {
+    background: linear-gradient(135deg, var(--a), var(--a2));
+    color: var(--on);
+    border-color: transparent;
+    box-shadow: 0 6px 16px var(--a-soft);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--a);
+    outline-offset: 2px;
+  }
+
+  /* Modern Computer Gallery Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  figure.pc-card {
+    margin: 0;
+    background: var(--card-solid);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  figure.pc-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--a);
+    box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.28);
+  }
+
+  .img-stage {
+    width: 100%;
+    height: 150px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 35%, var(--a-soft), rgba(15,23,42,0.04) 75%);
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .img-stage img, .img-stage svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25));
+  }
+
+  figure.pc-card:hover .img-stage img,
+  figure.pc-card:hover .img-stage svg {
+    transform: scale(1.06);
+  }
+
+  .type-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--a-soft);
+    color: var(--a);
+    width: fit-content;
+  }
+
+  .pc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 8px;
+  }
+
+  .score-chip {
+    font-weight: 800;
+    color: var(--a);
+    font-size: 0.9rem;
+  }
+
+  /* Comparison Table */
+  .scroll {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 10px;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--a-soft);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  thead th:first-child { border-radius: 10px 0 0 0; }
+  thead th:last-child { border-radius: 0 10px 0 0; }
+
+  .best {
+    background: var(--good);
+    color: var(--good-ink);
+    font-weight: 700;
+    border-radius: 8px;
+  }
+
+  #verdict {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--a-soft);
+    border-left: 4px solid var(--a);
+    font-weight: 600;
+  }
+
+  /* Modern Column Chart */
+  .cols {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 680px;
+    margin-top: 18px;
+    padding: 14px 8px 4px;
+  }
+
+  .col {
+    flex: 1;
+    text-align: center;
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .col .bar {
+    width: 100%;
+    max-width: 48px;
+    height: 0;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg, var(--a), var(--a2));
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 6px 14px var(--a-soft);
+  }
+
+  iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+    border-radius: 14px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .muted { color: var(--muted); }
+  a { color: var(--a); }
+</style>
+</head>
+<body class="dark">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">⚡</div>
+      <span>TechCompare MN</span>
+    </div>
+    <nav>
+      <a href="#types">Загварууд</a>
+      <a href="#cmp">Харьцуулах</a>
+      <a href="#res">Судалгаа</a>
+      <a href="#vid">Бичлэг</a>
+      <a href="#help">Заавар</a>
+      <a href="#poll">Санал асуулга</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Орчин үеийн компьютер харьцуулагч</h1>
+    <p>Хоёр компьютерийн үзүүлэлт, гүйцэтгэл болон үнийн ашигтай харьцааг нэг дор шууд харьцуулж, өөрт тохирох сонголтоо олоорой.</p>
+  </div>
+
+  <section aria-label="Хүртээмжийн тохиргоо">
+    <h2>♿ ХБИ-д зориулсан тохиргоо</h2>
+    <div class="row">
+      <button onclick="size(2)">A+ Томруулах</button>
+      <button onclick="size(-2)">A− Багасгах</button>
+      <button aria-pressed="false" onclick="mode(this,'hc')">Өндөр тодосгол</button>
+      <button aria-pressed="true" onclick="mode(this,'dark')">Харанхуй горим</button>
+      <button aria-pressed="false" onclick="mode(this,'wide')">Үсгийн зай тэлэх</button>
+      <button onclick="speak()">🔊 Дүгнэлт унших</button>
+      <button onclick="speechSynthesis.cancel()">Зогсоох</button>
+    </div>
+  </section>
+
+  <section id="types">
+    <h2>🖥️ Компьютерийн төрлүүд</h2>
+    <div class="row" id="filters"></div>
+    <div class="grid" id="gallery"></div>
+  </section>
+
+  <section id="cmp">
+    <h2>⚔️ Харьцуулах</h2>
+    <div class="row">
+      <select id="s1" aria-label="Эхний компьютер" onchange="draw()"></select>
+      <select id="s2" aria-label="Хоёр дахь компьютер" onchange="draw()"></select>
+    </div>
+    <div class="scroll"><table id="table"></table></div>
+    <p id="verdict" aria-live="polite"></p>
+    <p class="muted"><small>Үнэ, үзүүлэлт, оноо нь жишээ өгөгдөл. Ашиглахын өмнө үйлдвэрлэгчийн хуудас болон дэлгүүрийн үнээс шалгана уу.</small></p>
+  </section>
+
+  <section id="res">
+    <h2>📊 Судалгаа: үзүүлэлтийн босоо график</h2>
+    <select id="metric" aria-label="Үзүүлэлт" onchange="chartDraw()">
+      <option value="7">Гүйцэтгэлийн оноо</option>
+      <option value="3">RAM (GB)</option>
+      <option value="4">SSD (GB)</option>
+      <option value="6">Үнэ (сая ₮)</option>
+      <option value="5">Жин (кг)</option>
+    </select>
+    <div class="scroll"><div class="cols" id="chart"></div></div>
+  </section>
+
+  <section id="vid">
+    <h2>🎬 Бичлэг</h2>
+    <div class="row">
+      <input id="url" type="url" aria-label="YouTube холбоос" placeholder="YouTube холбоос оруулна уу..." style="flex:1; min-width:240px;">
+      <button class="main" onclick="addVideo()">Бичлэг оруулах</button>
+    </div>
+    <p id="msg" aria-live="polite" class="muted"></p>
+    <div id="videos"></div>
+  </section>
+
+  <section id="help">
+    <h2>📘 Ашиглах заавар</h2>
+    <ol>
+      <li>Хоёр жагсаалтаас компьютер сонгоно. Ногоон нүд нь давуу талыг заана.</li>
+      <li>Судалгаа хэсгээс үнэдээ хамгийн ашигтайг харна.</li>
+      <li>YouTube холбоос хуулж тавиад бичлэг оруулна.</li>
+      <li>Уншихад хүндрэлтэй бол ХБИ тохиргоог ашиглана.</li>
+    </ol>
+  </section>
+
+  <section id="poll">
+    <h2>🗳️ Санал асуулга</h2>
+    <p>Та компьютерийг юунд голчлон ашигладаг вэ?</p>
+    <div class="row" id="choices"></div>
+    <table id="results" style="margin-top:12px;"></table>
+    <p class="muted"><small id="db">Санал зөвхөн энэ төхөөрөмж дээр хадгалагдана.</small></p>
+  </section>
+</main>
+
+<script>
+// [нэр, CPU, GPU, RAM GB, SSD GB, жин кг, үнэ сая ₮, оноо, албан ёсны сайт]
+const pcs = [
+  ["Thunderobot RS16","i9-13900HX","RTX 5060",16,1024,2.45,4.8,91,"https://www.thunderobot.com/"],
+  ["Lenovo Legion Pro 5i","Core Ultra 9 275HX","RTX 5070",32,1024,2.5,5.9,95,"https://www.lenovo.com/"],
+  ["MacBook Pro 14","M4 Pro","16 цөмт GPU",24,512,1.6,6.4,93,"https://www.apple.com/macbook-pro/specs/"],
+  ["ASUS Zephyrus G14","Ryzen AI 9 HX 370","RTX 4070",32,1024,1.5,6.1,90,"https://rog.asus.com/"],
+  ["Dell XPS 14","Core Ultra 7 155H","RTX 4050",32,1024,1.68,5.7,85,"https://www.dell.com/"],
+  ["Acer Nitro V 15","i7-13620H","RTX 4050",16,512,2.11,3.1,80,"https://www.acer.com/"],
+  ["Ширээний PC (тоглоомын)","Core i7","RTX 5070",32,2048,9,6.5,94,""],
+  ["Ширээний PC (оффисын)","Core i5","Суурилагдсан",16,512,6,2.2,70,""],
+  ["All-in-One 24\"","Core i5","Суурилагдсан",16,512,5.5,2.9,68,""],
+  ["Mini PC","Ryzen 7","Суурилагдсан",16,512,0.6,1.8,72,""]
+];
+const types = [
+  "Тоглоомын ноутбук","Тоглоомын ноутбук","Ажлын ноутбук",
+  "Ажлын ноутбук","Ажлын ноутбук","Тоглоомын ноутбук",
+  "Ширээний компьютер","Ширээний компьютер","All-in-One","Mini PC"
+];
+
+// Компьютерийн төрөл бүрт зориулсан өндөр чанартай SVG дижитал зургууд
+function buildComputerSVG(type, index) {
+  const palettes = [
+    ["#38bdf8", "#818cf8"], // cyan-indigo
+    ["#f43f5e", "#f97316"], // gaming crimson
+    ["#cbd5e1", "#64748b"], // sleek silver
+    ["#a855f7", "#38bdf8"], // neon violet
+    ["#34d399", "#0ea5e9"]  // emerald
+  ];
+  const [c1, c2] = palettes[index % palettes.length];
+  const gid = `g${index}`;
+
+  if (type === "Ширээний компьютер") {
+    const isGaming = index === 6;
+    return `
+      <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <!-- Monitor -->
+        <rect x="26" y="22" width="122" height="76" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+        <rect x="32" y="28" width="110" height="64" rx="5" fill="url(#${gid})" opacity="0.88"/>
+        <path d="M32 68 L70 46 L108 72 L142 38 L142 92 L32 92 Z" fill="#0f172a" opacity="0.35"/>
+        <rect x="79" y="98" width="16" height="18" fill="#334155"/>
+        <rect x="58" y="114" width="58" height="7" rx="3.5" fill="#475569"/>
+        <!-- Tower Case -->
+        <rect x="160" y="18" width="44" height="102" rx="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+        <rect x="167" y="26" width="30" height="60" rx="4" fill="#1e293b"/>
+        ${isGaming
+          ? `<circle cx="182" cy="44" r="10" fill="none" stroke="url(#${gid})" stroke-width="3"/>
+             <circle cx="182" cy="70" r="10" fill="none" stroke="${c2}" stroke-width="3"/>
+             <rect x="166" y="96" width="32" height="4" rx="2" fill="url(#${gid})"/>`
+          : `<rect x="170" y="34" width="24" height="3" rx="1.5" fill="#64748b"/>
+             <circle cx="182" cy="100" r="3" fill="${c1}"/>`
+        }
+      </svg>`;
+  }
+
+  if (type === "All-in-One") {
+    return `
+      <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect x="34" y="18" width="152" height="92" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="41" y="25" width="138" height="70" rx="6" fill="url(#${gid})"/>
+        <circle cx="110" cy="60" r="20" fill="#ffffff" opacity="0.22"/>
+        <circle cx="110" cy="102" r="3" fill="#64748b"/>
+        <path d="M98 110 L122 110 L128 124 L92 124 Z" fill="#cbd5e1"/>
+        <rect x="76" y="122" width="68" height="6" rx="3" fill="#94a3b8"/>
+      </svg>`;
+  }
+
+  if (type === "Mini PC") {
+    return `
+      <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect x="52" y="44" width="116" height="58" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <rect x="64" y="54" width="92" height="10" rx="5" fill="url(#${gid})" opacity="0.85"/>
+        <circle cx="72" cy="82" r="4" fill="#22c55e"/>
+        <rect x="86" y="79" width="22" height="6" rx="3" fill="#475569"/>
+        <rect x="116" y="79" width="16" height="6" rx="3" fill="#475569"/>
+        <rect x="140" y="79" width="12" height="6" rx="3" fill="#475569"/>
+        <rect x="46" y="102" width="128" height="7" rx="3.5" fill="url(#${gid})" opacity="0.25"/>
+      </svg>`;
+  }
+
+  // Тоглоомын болон Ажлын ноутбук
+  const isGaming = type === "Тоглоомын ноутбук";
+  return `
+    <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      <!-- Screen Lid -->
+      <rect x="40" y="20" width="140" height="86" rx="9" fill="#0f172a" stroke="${isGaming ? c1 : '#64748b'}" stroke-width="2"/>
+      <rect x="47" y="27" width="126" height="72" rx="5" fill="url(#${gid})"/>
+      <path d="M47 72 Q90 36 173 64 L173 99 L47 99 Z" fill="#0f172a" opacity="0.32"/>
+      <circle cx="110" cy="23.5" r="1.8" fill="#94a3b8"/>
+      <!-- Base Keyboard -->
+      <path d="M22 106 L198 106 L208 118 Q208 122 200 122 L20 122 Q12 122 12 118 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <rect x="40" y="109" width="140" height="5" rx="2.5" fill="${isGaming ? `url(#${gid})` : '#334155'}" opacity="${isGaming ? '0.9' : '0.7'}"/>
+      <rect x="92" y="116" width="36" height="3.5" rx="1.5" fill="#64748b"/>
+    </svg>`;
+}
+
+const $ = id => document.getElementById(id);
+pcs.forEach((p, i) => {
+  $("s1").add(new Option(p[0], i));
+  $("s2").add(new Option(p[0], i));
+});
+$("s2").value = 1;
+let summary = "";
+
+function draw() {
+  const a = pcs[$("s1").value], b = pcs[$("s2").value];
+  const rows = [
+    ["Процессор", 1], ["Видео карт", 2],
+    ["RAM (GB)", 3, 1], ["SSD (GB)", 4, 1],
+    ["Жин (кг)", 5, -1], ["Үнэ (сая ₮)", 6, -1],
+    ["Оноо (100)", 7, 1]
+  ];
+  const cell = (x, y, d) => `<td class="${d && (x - y) * d > 0 ? 'best' : ''}">${x}${d && (x - y) * d > 0 ? ' ✓' : ''}</td>`;
+  $("table").innerHTML =
+    `<thead><tr><th>Үзүүлэлт</th><th>${a[0]}</th><th>${b[0]}</th></tr></thead><tbody>` +
+    rows.map(([t, i, d]) => `<tr><th>${t}</th>${cell(a[i], b[i], d)}${cell(b[i], a[i], d)}</tr>`).join("") +
+    `<tr><th>Сайт</th>${[a, b].map(p => `<td>${p[8] ? `<a href="${p[8]}" target="_blank" rel="noopener">Албан ёсны хуудас ↗</a>` : "—"}</td>`).join("")}</tr></tbody>`;
+
+  if (a === b) summary = "Өөр хоёр компьютер сонгоно уу.";
+  else {
+    const value = a[7] / a[6] > b[7] / b[6] ? a : b;
+    const power = a[7] > b[7] ? a : b;
+    summary = `Гүйцэтгэлээр ${power[0]} давуу. Үнэдээ харьцуулахад ${value[0]} илүү ашигтай.`;
+  }
+  $("verdict").textContent = summary;
+}
+
+function gallery(type) {
+  $("gallery").innerHTML = pcs.map((p, i) => {
+    if (type && types[i] !== type) return "";
+    const svgFallback = encodeURIComponent(buildComputerSVG(types[i], i));
+    return `
+      <figure class="pc-card">
+        <span class="type-pill">${types[i]}</span>
+        <div class="img-stage">
+          <img
+            src="img/${i + 1}.jpg"
+            alt="${p[0].replace(/"/g, '&quot;')}"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${svgFallback}'"
+          >
+        </div>
+        <figcaption>
+          <div style="font-weight:700; margin-bottom:2px;">${p[0]}</div>
+          <div class="muted" style="font-size:0.8rem;">${p[1]} · ${p[2]}</div>
+        </figcaption>
+        <div class="pc-meta">
+          <span>${p[6]} сая ₮</span>
+          <span class="score-chip">${p[7]}/100</span>
+        </div>
+      </figure>`;
+  }).join("");
+}
+
+["Бүгд", ...new Set(types)].forEach((t, idx) => {
+  const b = document.createElement("button");
+  b.textContent = t;
+  if (idx === 0) b.classList.add("active-pill");
+  b.onclick = () => {
+    document.querySelectorAll("#filters button").forEach(btn => btn.classList.remove("active-pill"));
+    b.classList.add("active-pill");
+    gallery(t === "Бүгд" ? "" : t);
+  };
+  $("filters").append(b);
+});
+
+function chartDraw() {
+  const m = +$("metric").value, max = Math.max(...pcs.map(p => p[m]));
+  $("chart").innerHTML = pcs.map(p => `<div class="col"><b>${p[m]}</b><div class="bar"></div><span>${p[0]}</span></div>`).join("");
+  $("chart").offsetHeight;
+  document.querySelectorAll(".col .bar").forEach((e, i) => e.style.height = (pcs[i][m] / max * 220) + "px");
+}
+
+gallery("");
+chartDraw();
+
+let font = 16;
+function size(n) {
+  font = Math.min(24, Math.max(14, font + n));
+  document.documentElement.style.fontSize = font + "px";
+}
+function mode(btn, c) {
+  btn.setAttribute("aria-pressed", document.body.classList.toggle(c));
+}
+function speak() {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(summary);
+  u.lang = "mn-MN";
+  speechSynthesis.speak(u);
+}
+function addVideo() {
+  const m = $("url").value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+  if (!m) { $("msg").textContent = "YouTube бичлэгийн бүтэн холбоос оруулна уу."; return; }
+  $("videos").insertAdjacentHTML("afterbegin", `<iframe src="https://www.youtube.com/embed/${m[1]}" title="YouTube бичлэг" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="https://youtu.be/${m[1]}" target="_blank" rel="noopener">YouTube дээр нээх ↗</a></p>`);
+  $("msg").textContent = "Бичлэг нэмэгдлээ.";
+  $("url").value = "";
+}
+
+const names = ["Тоглоом", "Програмчлал", "Хичээл, оффис", "Видео, дизайн"];
+let votes = [0, 0, 0, 0];
+try { votes = JSON.parse(localStorage.getItem("votes")) || votes; } catch (e) {}
+function showVotes() {
+  $("results").innerHTML = names.map((n, i) => `<tr><th>${n}</th><td>${votes[i]} санал</td></tr>`).join("");
+}
+names.forEach((n, i) => {
+  const b = document.createElement("button");
+  b.textContent = n;
+  b.onclick = () => {
+    if (window.cloudVote) { window.cloudVote(i); return; }
+    votes[i]++;
+    try { localStorage.setItem("votes", JSON.stringify(votes)); } catch (e) {}
+    showVotes();
+  };
+  $("choices").append(b);
+});
+
+draw();
+showVotes();
+</script>
+
+<script type="module">
+// Firebase-ээс хуулсан тохиргоогоо энд тавина
+const firebaseConfig = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+if (firebaseConfig.projectId) {
+  const v = "https://www.gstatic.com/firebasejs/13.1.0/";
+  const { initializeApp } = await import(v + "firebase-app.js");
+  const { getFirestore, doc, setDoc, onSnapshot, increment } = await import(v + "firebase-firestore.js");
+  const ref = doc(getFirestore(initializeApp(firebaseConfig)), "polls", "main");
+  const fail = () => $("db").textContent = "Өгөгдлийн сантай холбогдож чадсангүй.";
+  window.cloudVote = i => setDoc(ref, { ["v" + i]: increment(1) }, { merge: true }).catch(fail);
+  onSnapshot(ref, snap => {
+    votes = names.map((n, i) => snap.data()?.["v" + i] || 0);
+    showVotes();
+    $("db").textContent = "Бүх оролцогчийн санал шууд шинэчлэгдэнэ.";
+  }, fail);
+}
+</script>
+</body>
+</html>
